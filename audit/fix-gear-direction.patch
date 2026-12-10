@@ -1,0 +1,22 @@
+--- a/index.html	2026-12-10 01:22:20.680256957 -0500
++++ b/index.html	2026-12-10 01:24:55.780763602 -0500
+@@ -1457,8 +1457,8 @@
+     const dx = x - g.x, dz = z - g.z;
+     if (Math.hypot(dx, dz) <= g.r * 1.04 && g.h > y) {
+       y = g.h;
+-      vx = -g.omega * dz;
+-      vz = g.omega * dx;
++      vx = g.omega * dz;
++      vz = -g.omega * dx;
+       onGear = g;
+     }
+   }
+@@ -2910,7 +2910,7 @@
+   const fireBio = computeAntBiology(getSpecies('fire'));
+   const bulletBio = computeAntBiology(getSpecies('bullet'));
+   const surfCenter = sampleArenaSurface(4.0, 0.0);
+-  const expectedVz = GEARS[0].omega * 4.0;
++  const expectedVz = -GEARS[0].omega * 4.0;   // the visible spin carries a point at (+4, 0) toward -z
+ 
+   const aTest = new AntFighter('t1', 'trapjaw', 'ai', 0, 0, 0);
+   aTest.takeDamage(15, 10, 0, 0, null);
