@@ -25,14 +25,14 @@ Left Shift brace/parry · R ultimate · C camera. Player 2 is listed in the game
 ## Audit
 `AUDIT.md`: the main finding is that **the gears carry ants backwards**. The physics moves an ant the opposite way
 from the visible spin, on all four gears (in v2 too), and the game's own bench can't see it because it checks the
-code against itself. There's a three-line fix in `audit/fix-gear-direction.patch`, **not** applied to the published
-build. Also: the drop test catches drag that's too strong but not too weak. The square-cube biology checks out by hand.
+code against itself. The published build (`index.html`, **v3.0.1**) carries the three-line fix, marked in the code; the
+build as delivered is kept in `versions/` for honesty. Also: the drop test catches drag that's too strong but not too weak. The square-cube biology checks out by hand.
 
 ## Files
 | file | what |
 | --- | --- |
-| `index.html` | v3.0, the current build, as delivered |
-| `versions/` | v2 |
+| `index.html` | v3.0.1: v3.0 plus the audit's gear fix |
+| `versions/` | v3.0 as delivered, and v2 |
 | `AUDIT.md`, `audit/` | the audit and its checks (`node audit/checks.js`) |
 
 MIT licence. Made by ConsciousNode SoftWorks: Kham's idea, built by Gemini Neon, audited by Kehai Interim.

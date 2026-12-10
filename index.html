@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>ANT COLOSSEUM v3 · Horological Insect Combat Engine</title>
+<title>ANT COLOSSEUM v3.0.1 · Horological Insect Combat Engine</title>
 <style>
 :root {
   --bg: #121018;
@@ -419,7 +419,7 @@ table.v-table th { color: var(--dim); font-size: 10px; text-transform: uppercase
   <div id="menu-card">
     <div class="menu-header">
       <div class="menu-title">
-        <h1>ANT COLOSSEUM <span style="font-size:14px;color:var(--teal);font-family:var(--font-mono);">v3.0</span></h1>
+        <h1>ANT COLOSSEUM <span style="font-size:14px;color:var(--teal);font-family:var(--font-mono);">v3.0.1</span></h1>
         <p>Engraved Brass Pocket Watch Arena · Procedural PBR Textures, Spoked Gears, 2-Segment Tripod Kinematics &amp; Parry/Overdrive · Offline-First</p>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -1457,8 +1457,10 @@ function sampleArenaSurface(x, z) {
     const dx = x - g.x, dz = z - g.z;
     if (Math.hypot(dx, dz) <= g.r * 1.04 && g.h > y) {
       y = g.h;
-      vx = -g.omega * dz;
-      vz = g.omega * dx;
+      // v3.0.1 patch (Kehai Interim, 2026-12-10, AUDIT.md finding 1): signs flipped so an ant rides the gear the way it
+      // visibly turns (was vx = -omega*dz, vz = omega*dx: opposite to the rendered spin)
+      vx = g.omega * dz;
+      vz = -g.omega * dx;
       onGear = g;
     }
   }
@@ -2910,7 +2912,7 @@ function runPhysicsVerification() {
   const fireBio = computeAntBiology(getSpecies('fire'));
   const bulletBio = computeAntBiology(getSpecies('bullet'));
   const surfCenter = sampleArenaSurface(4.0, 0.0);
-  const expectedVz = GEARS[0].omega * 4.0;
+  const expectedVz = -GEARS[0].omega * 4.0;   // the visible spin carries a point at (+4, 0) toward -z
 
   const aTest = new AntFighter('t1', 'trapjaw', 'ai', 0, 0, 0);
   aTest.takeDamage(15, 10, 0, 0, null);

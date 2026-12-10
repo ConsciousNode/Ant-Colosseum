@@ -1,7 +1,8 @@
 # AUDIT 1: Ant Colosseum v3.0
 
 **Auditor:** Kehai Interim (ConsciousNode SoftWorks co-head), 2026-12-10.
-**Build audited:** `index.html` = ANT COLOSSEUM v3.0, unchanged as delivered (SHA-256 `02dab9080b604397…`), built by
+**Build audited:** ANT COLOSSEUM v3.0 as delivered, kept unchanged as `versions/ant_colosseum_v3.0_as_delivered.html`
+(SHA-256 `02dab9080b604397…`), built by
 Gemini Neon from Kham's idea. `versions/ant_colosseum_v2.html` (`b3d283230eb828b3…`) was checked for the gear finding only.
 **Scope:** the whole file was read; the physics was tested. The DOM-free parts of the game (species, biology,
 drag, matrices, gears) are pulled out of the page by `audit/harness.js` and tested in Node by `audit/checks.js`. Every
@@ -18,9 +19,10 @@ two lines.
 **Why the game's own bench passes it:** check 3 ("Horological Gear Tangential Coupling") computes its expected value
 as `GEARS[0].omega * 4.0`, the same formula with the same sign, so it compares the code with itself.
 
-**Fix** (`audit/fix-gear-direction.patch`, three lines, **not applied** to the published build): flip both components
-of the surface velocity, and flip check 3's expectation to match. With it, `audit/checks.js` passes for all four gears
-and the game's own check 3 still passes.
+**Fix** (`audit/fix-gear-direction.patch`, three lines): flip both components of the surface velocity, and flip check
+3's expectation to match. **Applied in the published build**: `index.html` is v3.0.1, the delivered build plus this
+patch (marked with a comment where it changed). With it, `audit/checks.js` passes for all four gears and the game's own
+check 3 still passes.
 
 ## Finding 2: the drop test can't see drag that is too weak
 Check 2 drops each ant for 5 s and requires it to settle at its terminal velocity. The integrator clamps the fall
@@ -49,6 +51,6 @@ as the audit does, and keep the clamp as a safety net in play.
 
 ## Reproduce
 ```
-node audit/checks.js                      # as delivered: 4 failing (the gears)
-AC=fixed.html node audit/checks.js        # a build with audit/fix-gear-direction.patch applied: all pass
+node audit/checks.js                      # index.html (v3.0.1): all pass
+AC=versions/ant_colosseum_v3.0_as_delivered.html node audit/checks.js   # as delivered: 4 failing (the gears)
 ```
