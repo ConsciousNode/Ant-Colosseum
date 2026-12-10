@@ -4,7 +4,7 @@ Ants fight in an arena built inside a brass pocket watch. Spinning gears are the
 the floor, and ruby jewel bearings stand like pillars. It all happens in **one HTML file**, with no downloads, no
 server and no dependencies, and it works offline.
 
-**▶ Play:** https://consciousnode.github.io/ant-colosseum/ (once GitHub Pages is switched on for this repo)
+**▶ Play:** https://consciousnode.github.io/Ant-Colosseum/ (once GitHub Pages is switched on for this repo)
 
 ## The game
 - **Six real ant species**, each with its own four-stage campaign: Trap-Jaw, Bullet, Wood, Leafcutter Major, Fire and
