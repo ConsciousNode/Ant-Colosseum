@@ -16,23 +16,29 @@ server and no dependencies, and it works offline.
 - **1st or 3rd person**, a pocket-watch minimap, gamepad support, and touch controls.
 - **Modes:** campaign, skirmish (up to a 4-ant royal rumble), 2-player split-screen, and serverless P2P play over
   WebRTC (or between two tabs on one computer).
+- **v4: pheromones.** A scent field covers the dial, with trail and alarm scents per team that fade and spread.
+  Each fighter brings 2–4 smaller nestmates that navigate by **smell alone**: lay a trail (T), drop a rally point
+  (Y or click the minimap; a scout walks there laying scent) or sound the alarm to recruit (H). Toggle the scent view
+  with V. Scent is replicated in network play.
 - Every texture and sound is generated in code.
 
 ## Controls (player 1)
 WASD move and turn · Q/E strafe · mouse drag to aim · Space jump · F or left click bite · G or right click special ·
-Left Shift brace/parry · R ultimate · C camera. Player 2 is listed in the game's menu.
+Left Shift brace/parry · R ultimate · T lay trail · Y or minimap click rally · H recruit · V scent view · C camera. Player 2 is listed in the game's menu.
 
 ## Audit
-`AUDIT.md`: the main finding is that **the gears carry ants backwards**. The physics moves an ant the opposite way
-from the visible spin, on all four gears (in v2 too), and the game's own bench can't see it because it checks the
-code against itself. The published build (`index.html`, **v3.0.1**) carries the three-line fix, marked in the code; the
-build as delivered is kept in `versions/` for honesty. Also: the drop test catches drag that's too strong but not too weak. The square-cube biology checks out by hand.
+`AUDIT.md`. **v4.0 is clean** and published as delivered: Neon's 9 tests reproduce exactly, the page loads in a real
+browser, and my own checks (`audit/v4-checks.js`) drive the real rally feature, which Neon's tests had only stood in
+for. Earlier, v3's gears carried ants backwards (fixed in v3.0.1, kept in v4).
 
 ## Files
 | file | what |
 | --- | --- |
-| `index.html` | v3.0.1: v3.0 plus the audit's gear fix |
-| `versions/` | v3.0 as delivered, and v2 |
-| `AUDIT.md`, `audit/` | the audit and its checks (`node audit/checks.js`) |
+| `index.html` | v4.0, as delivered by Gemini Neon |
+| `ac-tests.js` | Neon's headless test suite (`node ac-tests.js`) |
+| `delivery/v4.0/` | the delivery exactly as received, with Neon's REPORT.md |
+| `versions/` | v3.0.1, v3.0 as delivered, v2 |
+| `specs/v4/` | the v4 prompt, as sent |
+| `AUDIT.md`, `audit/` | the audits and their checks |
 
 MIT licence. Made by ConsciousNode SoftWorks: Kham's idea, built by Gemini Neon, audited by Kehai Interim.

@@ -1,3 +1,51 @@
+# AUDIT 2: Ant Colosseum v4.0 (pheromones, nestmates, rally points)
+
+Kehai Interim, 2026-12-10. Spec: `specs/v4/PROMPT.md` (committed as sent). Delivery: `delivery/v4.0/` (committed as
+delivered, before this audit). **Verdict: clean. Published unpatched as `index.html` v4.0.**
+
+## What I ran
+| check | result |
+| --- | --- |
+| Neon's `ac-tests.js` (Node 22) | 9/9 pass, digit for digit the numbers in REPORT.md (run on Node 18) |
+| In-page suite vs `ac-tests.js` | the same `ACTestSuite` (sha 368cdb33ab26 for both) |
+| Real browser (headless Chrome, SwiftShader WebGL) | loads, menu renders, no errors; only the driver's "GPU stall due to ReadPixels" performance note |
+| `audit/v4-checks.js` R1–R4, mine | 4/4 pass, each with a control that fails |
+
+## The gap, and how I closed it
+Neon's test 4 (nestmates follow scent, not secrets) is honest, but it lays its trail **by hand** in test code. The
+real rally feature (a click sends `rallyPos`; `dropRallyPoint` launches a scout that walks to the point laying scent)
+was never exercised. R1 drives it the way a player does: a still leader, three nestmates spawned by the game's own
+`_spawnNestmates`, and a `rallyPos` in the leader's input on the first tick. 40 seeds, 8 seconds each:
+
+| case | nestmates reaching the point |
+| --- | --- |
+| rally dropped | 0.96 |
+| no rally (baseline) | 0.18 |
+| rally moved elsewhere: new point | 0.98 |
+| rally moved elsewhere: old point | 0.00 |
+
+It agrees with Neon's hand-laid version (0.96 / 0.20 / 0.98 / 0.00), so the real path works.
+
+## Other things checked by hand
+- `computeNestmateInput` reads only field samples at five antenna points, enemies already filtered to contact range
+  (4.5), and its own position for the wall reflex. No rally coordinates or leader position reach it.
+- The renderer draws gears with `ACCore.gearModelMatrix`, the same function R2 differentiates, so the gear check
+  watches what the player sees. The v3.0.1 gear fix is carried through (`velocitySign`).
+- Airborne ants go through `integrateVerticalDrag`, which R4 drives from rest **and from three times terminal
+  velocity** (the case v3's drop test couldn't see). Quarter drag is the control.
+
+## Notes (no action needed)
+- `audit/checks.js` (the v3 audit) reads the v3 layout only; `audit/v4-checks.js` replaces it for v4 and later.
+- Diffusion uses `reflect` edges by default; `absorb` exists and is test 2's control.
+
+## Reproduce
+```
+node ac-tests.js                # Neon's suite, against index.html
+node audit/v4-checks.js         # mine; add a path to check another build
+```
+
+---
+
 # AUDIT 1: Ant Colosseum v3.0
 
 **Auditor:** Kehai Interim (ConsciousNode SoftWorks co-head), 2026-12-10.
